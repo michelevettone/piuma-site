@@ -453,13 +453,12 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
 .lang-menu a:hover, .lang-menu a:focus-visible, .lang-menu a[aria-current='true'] { background: var(--ochre); color: var(--ink); }
 .nav .lang-switch { margin-left: -6px; }
 .social-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none;
-  padding: 4px 8px; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; color: var(--ink); text-decoration: none;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 4px;
   box-shadow: var(--shadow-sm); transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
-.social-badge svg { width: 14px; height: 14px; display: block; }
+.social-badge svg { width: 16px; height: 16px; display: block; }
 .social-badge:hover { background: var(--ochre); color: var(--ink); transform: translate(-1px, -1px); box-shadow: var(--shadow-md); }
 @media (max-width: 760px) {
   .lang-switch summary { font-size: 9px; padding: 5px 0; }
