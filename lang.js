@@ -1,11 +1,21 @@
 (function () {
-  var select = document.querySelector('select.lang-select');
-  if (select) {
-    select.addEventListener('change', function () {
-      var opt = select.options[select.selectedIndex];
-      var code = opt ? opt.getAttribute('data-code') : '';
-      try { if (code) localStorage.setItem('piuma.lang', code); } catch (e) {}
-      if (select.value) location.href = select.value;
+  var switcher = document.querySelector('details.lang-switch');
+  if (switcher) {
+    Array.prototype.forEach.call(switcher.querySelectorAll('.lang-menu a[data-code]'), function (link) {
+      link.addEventListener('click', function () {
+        var code = link.getAttribute('data-code');
+        try { if (code) localStorage.setItem('piuma.lang', code); } catch (e) {}
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (switcher.open && !switcher.contains(event.target)) switcher.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && switcher.open) {
+        switcher.open = false;
+        var summary = switcher.querySelector('summary');
+        if (summary) summary.focus();
+      }
     });
   }
 

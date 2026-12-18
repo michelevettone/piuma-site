@@ -30,20 +30,22 @@ def seo_links(code, path_fn):
     return "\n".join(lines)
 
 
-def lang_options(current, path_fn):
+def lang_links(current, path_fn):
     rows = []
     for code, prefix, name in LANGS:
         href = path_fn(prefix)
-        selected = " selected" if code == current else ""
-        rows.append(f'<option value="{href}" data-code="{code}"{selected}>{name}</option>')
+        current_attr = ' aria-current="true"' if code == current else ""
+        rows.append(
+            f'<li><a href="{href}" hreflang="{code}" lang="{code}" data-code="{code}"{current_attr}>{name}</a></li>'
+        )
     return "\n".join(rows)
 
 
 def switch(current, c, path_fn):
     return (
-        f'<label class="lang-switch"><span class="sr-only">{c["lang_label"]}</span>'
-        f'<select class="lang-select" aria-label="{c["lang_label"]}">'
-        f'{lang_options(current, path_fn)}</select></label>'
+        f'<details class="lang-switch">'
+        f'<summary aria-label="{c["lang_label"]}">{current}<span aria-hidden="true">▾</span></summary>'
+        f'<ul class="lang-menu">{lang_links(current, path_fn)}</ul></details>'
     )
 
 
@@ -316,6 +318,14 @@ def landing_html(code, prefix, c):
         <a class="mono" href="{privacy}">{c["footer_privacy"]}</a>
         <a class="mono" href="{support}">{c["footer_support"]}</a>
         <a class="mono" href="https://michelevettone.com">michelevettone.com</a>
+        <a class="social-badge" href="https://www.instagram.com/playpiuma" target="_blank" rel="me noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a class="social-badge" href="https://www.facebook.com/people/Piuma-Speak-Out-Loud/61597954160081/" target="_blank" rel="me noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 4h-2.5A4.5 4.5 0 0 0 8 8.5V11H6v4h2v5h4v-5h3l.8-4H12V8.8c0-.6.4-1 1-1h2V4z"/></svg>
+          Facebook
+        </a>
       </span>
       <span class="foot-note">{c["footer_note"]}</span>
     </footer>
@@ -450,7 +460,15 @@ DOWNLOAD_CSS = '''  @font-face { font-family: 'Syne'; src: url('/Syne-ExtraBold.
   .top { max-width: 960px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   a.mono:hover { color: var(--accent); }
   .head-right { display: flex; align-items: center; gap: 12px; }
-  .lang-switch select { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); background: var(--bone); border: 2px solid var(--ink); border-radius: 4px; padding: 5px 6px; max-width: 150px; }
+  .lang-switch { position: relative; display: inline-flex; align-items: center; }
+  .lang-switch summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 6px 0; line-height: 1; }
+  .lang-switch summary::-webkit-details-marker { display: none; }
+  .lang-switch summary:hover, .lang-switch[open] summary { color: var(--ink); }
+  .lang-switch summary span { font-size: 9px; transition: transform .15s ease; }
+  .lang-switch[open] summary span { transform: rotate(180deg); }
+  .lang-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 168px; max-height: calc(100svh - 96px); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px 0; list-style: none; background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .lang-menu a { display: block; padding: 8px 14px; white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .lang-menu a:hover, .lang-menu a:focus-visible, .lang-menu a[aria-current='true'] { background: var(--ochre); color: var(--ink); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   main { max-width: 960px; margin: 0 auto; padding: 56px 24px 48px; display: flex; justify-content: center; }
   .ticket { width: 100%; max-width: 520px; padding: 36px 32px 32px; background: var(--paper); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
