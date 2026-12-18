@@ -12,6 +12,7 @@ def asset(path):
     data = (ROOT / path.lstrip("/")).read_bytes()
     return f"{path}?v={hashlib.md5(data).hexdigest()[:8]}"
 THEME_TAG = {"en": "Theme", "it": "Tema", "es": "Tema", "fr": "Thème", "pt-BR": "Tema", "pt-PT": "Tema", "de": "Thema"}
+APPLE_ICON = '<svg class="cta-apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702"/></svg>'
 SITE = "https://piuma.michelevettone.com/"
 OG_LOCALE = {"en": "en_US", "it": "it_IT", "es": "es_ES", "fr": "fr_FR", "pt-BR": "pt_BR", "pt-PT": "pt_PT", "de": "de_DE"}
 
@@ -118,7 +119,7 @@ def landing_html(code, prefix, c):
         <p class="tagline">{c["tagline_a"]}<em>{c["tagline_em"]}</em></p>
         <p class="lede">{c["lede"]}</p>
         <div class="hero-actions">
-          <a class="cta" href="{download}">{c["cta"]} <span aria-hidden="true">→</span></a>
+          <a class="cta" href="{download}">{APPLE_ICON} {c["cta"]} <span aria-hidden="true">→</span></a>
           <a class="text-link" href="#how">{c["see_how"]} <span aria-hidden="true">↓</span></a>
         </div>
         <ul class="hero-tags" aria-label="{c["details_eyebrow"]}">{tags}</ul>
@@ -155,8 +156,8 @@ def landing_html(code, prefix, c):
       </div>
     </div>
 
-    <section id="how" class="section" aria-labelledby="how-title">
-      <div class="section-head" data-reveal>
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-head" id="how" data-reveal>
         <p class="eyebrow">{c["how_eyebrow"]}</p>
         <h2 id="how-title">{c["how_title_a"]}<br><em>{c["how_title_em"]}</em></h2>
         <p class="section-lede">{c["how_lede"]}</p>
@@ -198,8 +199,8 @@ def landing_html(code, prefix, c):
       </div>
     </section>
 
-    <section id="modes" class="section" aria-labelledby="modes-title">
-      <div class="section-head" data-reveal>
+    <section class="section" aria-labelledby="modes-title">
+      <div class="section-head" id="modes" data-reveal>
         <p class="eyebrow">{c["modes_eyebrow"]}</p>
         <h2 id="modes-title">{c["modes_title_a"]}<br><em>{c["modes_title_em"]}</em></h2>
         <p class="section-lede">{c["modes_lede"]}</p>
@@ -245,8 +246,8 @@ def landing_html(code, prefix, c):
       </div>
     </section>
 
-    <section id="details" class="section" aria-labelledby="details-title">
-      <div class="section-head" data-reveal>
+    <section class="section" aria-labelledby="details-title">
+      <div class="section-head" id="details" data-reveal>
         <p class="eyebrow">{c["details_eyebrow"]}</p>
         <h2 id="details-title">{c["details_title_a"]}<br><em>{c["details_title_em"]}</em></h2>
       </div>
@@ -301,7 +302,7 @@ def landing_html(code, prefix, c):
           <h2 id="download-title">{c["download_title_a"]}<br><em>{c["download_title_em"]}</em></h2>
           <p class="section-lede">{c["download_lede"]}</p>
           <div class="hero-actions">
-            <a class="cta" href="{download}">{c["cta"]} <span aria-hidden="true">→</span></a>
+            <a class="cta" href="{download}">{APPLE_ICON} {c["cta"]} <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="download-art" aria-hidden="true">

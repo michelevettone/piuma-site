@@ -18,7 +18,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 83px; }
 html, body { margin: 0; min-height: 100%; }
 body {
   background-color: var(--bone);
@@ -140,6 +140,7 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
   font-size: 13px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+.cta .cta-apple { width: 16px; height: 16px; flex: none; display: block; }
 .cta:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
 .cta:active { transform: translate(3px,3px); box-shadow: none; }
 .text-link {
@@ -398,6 +399,7 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
 }
 
 @media (max-width: 760px) {
+  html { scroll-padding-top: 75px; }
   .head-inner { height: 56px; padding: 0 16px; gap: 10px; }
   .brand-link { font-size: 20px; }
   .nav { gap: 12px; }
