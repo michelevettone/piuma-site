@@ -4,7 +4,13 @@ import json
 import pathlib
 from content import LANGS, CONTENT
 
+import hashlib
 ROOT = pathlib.Path(__file__).resolve().parent
+
+
+def asset(path):
+    data = (ROOT / path.lstrip("/")).read_bytes()
+    return f"{path}?v={hashlib.md5(data).hexdigest()[:8]}"
 THEME_TAG = {"en": "Theme", "it": "Tema", "es": "Tema", "fr": "Thème", "pt-BR": "Tema", "pt-PT": "Tema", "de": "Thema"}
 SITE = "https://piuma.michelevettone.com/"
 OG_LOCALE = {"en": "en_US", "it": "it_IT", "es": "es_ES", "fr": "fr_FR", "pt-BR": "pt_BR", "pt-PT": "pt_PT", "de": "de_DE"}
@@ -81,7 +87,7 @@ def landing_html(code, prefix, c):
 <meta name="theme-color" content="#FEF9EF">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="{asset("/landing.css")}">
 </head>
 <body>
 
@@ -327,8 +333,8 @@ def landing_html(code, prefix, c):
 </main>
 
 <script id="themeData" type="application/json">{themes_json}</script>
-<script src="/landing.js"></script>
-<script src="/lang.js"></script>
+<script src="{asset("/landing.js")}"></script>
+<script src="{asset("/lang.js")}"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5adba7934c7e4601b03d5f27a4471a8a"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -348,7 +354,7 @@ def legal_head(code, title, description, path_fn, css="/style.css"):
 <meta name="theme-color" content="#FEF9EF">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="{css}">
+<link rel="stylesheet" href="{asset(css)}">
 </head>'''
 
 
@@ -385,7 +391,7 @@ def privacy_html(code, prefix, c):
 <footer>
   <span>{c["footer_legal"]}</span>
 </footer>
-<script src="/lang.js"></script>
+<script src="{asset("/lang.js")}"></script>
 </body>
 </html>
 '''
@@ -424,7 +430,7 @@ def support_html(code, prefix, c):
 <footer>
   <span>{c["footer_legal"]}</span>
 </footer>
-<script src="/lang.js"></script>
+<script src="{asset("/lang.js")}"></script>
 </body>
 </html>
 '''
@@ -504,7 +510,7 @@ def download_html(code, prefix, c):
     <p class="hint">{c["dl_hint"]}</p>
   </section>
 </main>
-<script src="/lang.js"></script>
+<script src="{asset("/lang.js")}"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5adba7934c7e4601b03d5f27a4471a8a"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
