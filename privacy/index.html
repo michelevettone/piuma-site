@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Privacy: Piuma</title>
+<meta name="description" content="Piuma does not collect data. No accounts, no analytics, no advertising, no tracking, no developer servers; optional private iCloud sync belongs to your Apple ID.">
+<meta name="theme-color" content="#FEF9EF">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="top-wrap">
+  <header class="top">
+    <a class="mono" href="/">← Piuma</a>
+    <span class="micro">Privacy</span>
+  </header>
+</div>
+<main>
+  <h1 class="title">Privacy</h1>
+  <p class="lede">Piuma does not collect data.</p>
+  <p class="meta">Last updated: 18 December 2026</p>
+
+  <h2>What we collect</h2>
+  <p>Nothing. Piuma has no accounts, no analytics, no advertising, no tracking and no developer servers. We cannot see your game data.</p>
+
+  <h2>Data on your device</h2>
+  <p>Player names, room settings, match history, daily challenge progress (words, swaps, streak and calendar) and app preferences are stored locally on your device. When you host a room, the room state for that match stays on your phone only. Deleting the app removes the local copy.</p>
+
+  <h2>iCloud sync</h2>
+  <p>If your device is signed in to iCloud and iCloud is available, Piuma mirrors player names, room settings, match history and daily challenge data to the app's <strong>private CloudKit database</strong> in your own iCloud account (container <code>iCloud.com.michelevettone.bolts</code>). That data is stored under your Apple ID, is not accessible to the developer, and is not sent to any developer server. Apple provides iCloud as the storage provider under its own terms.</p>
+  <p>If iCloud is not available, disabled for Piuma, or the device is offline, the app keeps working locally and nothing is uploaded. Reinstalling Piuma with the same Apple ID restores the synced copy from iCloud.</p>
+  <p>You can delete the local copy and the iCloud copy at any time from the app: <strong>Settings → Delete data and iCloud</strong>. Deleting the app alone removes only the local copy; the iCloud copy remains until you delete it from the app or remove the app's iCloud data through Apple.</p>
+
+  <h2>Local network</h2>
+  <p>The app uses the local network to find nearby rooms and to play with the other phones in the same room, even if they are connected to different Wi‑Fi networks. Game data is exchanged only between those devices on the local network; it is not sent to us or stored on a developer server.</p>
+
+  <h2>Web guests</h2>
+  <p>The host's phone can serve a temporary page on the local network so a guest can join from a browser on the same Wi-Fi or on one phone's hotspot. Player names and game state are shared only between the guest and the host on that local network. Nothing is sent to us or stored in the cloud for web guests.</p>
+
+  <h2>Notifications</h2>
+  <p>The daily challenge reminder is a local notification scheduled on your device. No push server is used, and no notification data leaves your device.</p>
+
+  <h2>Children</h2>
+  <p>Piuma does not collect personal data from anyone, including children.</p>
+
+  <h2>Contact</h2>
+  <!--email_off-->
+  <p>For privacy questions or feedback, <a href="mailto:dev@michelevettone.com?subject=Piuma%20feedback">Send feedback</a> to dev@michelevettone.com, or visit <a href="https://github.com/michelevettone">github.com/michelevettone</a>.</p>
+  <!--/email_off-->
+</main>
+<footer>
+  <span>No cookies, no analytics.</span>
+</footer>
+</body>
+</html>

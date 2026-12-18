@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piuma: Words out loud</title>
+<meta name="description" content="Piuma is a party word game for 2–8 players in the same room. One phone each, no accounts, no ads, optional private iCloud sync.">
+<meta name="theme-color" content="#FEF9EF">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  @font-face { font-family: 'Syne'; src: url('Syne-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+  @font-face { font-family: 'Space Grotesk'; src: url('SpaceGrotesk-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Space Grotesk'; src: url('SpaceGrotesk-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'JetBrains Mono'; src: url('JetBrainsMono-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+  :root { color-scheme: light; --bone:#FEF9EF; --paper:#F5F0E6; --ink:#141413; --muted:#5C5A55; --accent:#E63946; --ochre:#E9C46A; --surface-high:#E7E2D8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background-color: var(--bone);
+    background-image: radial-gradient(rgba(20,20,19,0.05) 0.7px, transparent 0.7px), radial-gradient(rgba(230,57,70,0.035) 0.7px, transparent 0.7px);
+    background-size: 6px 6px, 11px 11px;
+    background-position: 0 0, 3px 4px;
+    color: var(--ink);
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  [hidden] { display: none !important; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .micro { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  /* Landing */
+  .top-wrap { border-bottom: 2px solid var(--ink); background: var(--bone); }
+  .top { max-width: 960px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+  .landing { max-width: 960px; margin: 0 auto; padding: 0 24px 32px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "poster" "copy"; justify-items: center; text-align: center; row-gap: 0; padding: 56px 0 44px; }
+  .copy { grid-area: copy; min-width: 0; max-width: 640px; }
+  .hero-title { grid-area: title; font-family: 'Syne', 'Arial Black', Arial, sans-serif; font-weight: 800; font-size: clamp(64px, 8.5vw, 104px); line-height: 0.82; letter-spacing: -0.045em; text-transform: uppercase; margin: 0 0 24px; }
+  .tagline { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 auto 14px; }
+  .tagline em { font-style: normal; color: var(--accent); }
+  .lede { font-size: 16px; line-height: 1.55; color: var(--muted); margin: 0 auto; max-width: 34em; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 14px 18px; background: var(--accent); color: var(--bone); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; }
+  .cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .cta:active { transform: translate(3px, 3px); box-shadow: none; }
+
+  .poster { grid-area: poster; align-self: start; position: relative; justify-self: center; width: 100%; max-width: 460px; padding: 0; margin: 0 0 30px; }
+  .theme-carousel { --s: 0.8; width: calc(100% + 24px); overflow: hidden; padding: 10px 12px 20px; margin: -10px -12px -20px; }
+  .tc-card { position: relative; height: calc(var(--s) * 122px); margin-bottom: calc(var(--s) * 18px); background: var(--paper); border: 2px solid var(--ink); box-shadow: calc(var(--s) * 4px) calc(var(--s) * 4px) 0 var(--ink); transition: transform 0.55s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.4s ease-out; will-change: transform, opacity; }
+  .tc-card.slide-out { transform: translateX(-108%); opacity: 0; transition: transform 0.38s cubic-bezier(0.4, 0, 0.8, 0.5), opacity 0.3s ease-in; }
+  .tc-card.slide-in { transform: translateX(108%); opacity: 0; transition: none; }
+  .tc-clip { position: absolute; inset: 0; overflow: hidden; padding: calc(var(--s) * 14px); display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--s) * 7px); }
+  .tc-tag { font-family: 'JetBrains Mono', monospace; font-size: calc(var(--s) * 10px); font-weight: 700; line-height: 1; letter-spacing: 1px; text-transform: uppercase; padding: calc(var(--s) * 3px) calc(var(--s) * 7px); background: var(--ochre); border: 2px solid var(--ink); border-radius: 2px; }
+  .tc-title { font-family: 'Syne', 'Arial Black', sans-serif; font-weight: 800; font-size: calc(var(--s) * 24px); line-height: 1.02; letter-spacing: -0.4px; color: var(--ink); padding-right: calc(var(--s) * 130px); max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tc-mascot { position: absolute; right: calc(var(--s) * -90px); top: calc(var(--s) * -40px); width: calc(var(--s) * 300px); height: calc(var(--s) * 300px); transform: rotate(-7.5deg); pointer-events: none; }
+  .tc-mascot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tc-face { transition: opacity 0.12s ease; }
+  .tc-shout { opacity: 0; }
+  .tc-card.is-shouting .tc-shout { opacity: 1; }
+  .tc-card.is-shouting .tc-neutral { opacity: 0; }
+  .tc-lines { position: absolute; inset: 0; }
+  .tc-lines span { position: absolute; right: calc(var(--s) * 163px); width: calc(var(--s) * 26px); height: calc(var(--s) * 2px); background: var(--ink); border-radius: 99px; opacity: 0; transform-origin: center; transition: transform 0.28s ease-out, opacity 0.2s ease; }
+  .tc-lines span:nth-child(1) { top: calc(var(--s) * 117px); transform: rotate(10deg) scaleX(0.2); }
+  .tc-lines span:nth-child(2) { top: calc(var(--s) * 110px); transform: rotate(18deg) scaleX(0.2); transition-delay: 0.04s; }
+  .tc-lines span:nth-child(3) { top: calc(var(--s) * 103px); transform: rotate(26deg) scaleX(0.2); transition-delay: 0.08s; }
+  .tc-card.is-shouting .tc-lines span { opacity: 1; transform: rotate(var(--r, 10deg)) scaleX(1); }
+  .tc-card.is-shouting .tc-lines span:nth-child(1) { --r: 10deg; }
+  .tc-card.is-shouting .tc-lines span:nth-child(2) { --r: 18deg; }
+  .tc-card.is-shouting .tc-lines span:nth-child(3) { --r: 26deg; }
+  .tc-word { position: absolute; right: calc(var(--s) * 6px); bottom: calc(var(--s) * -6px); font-family: 'Syne', 'Arial Black', sans-serif; font-weight: 800; font-size: calc(var(--s) * 16px); line-height: 1; letter-spacing: -0.2px; color: var(--ink); padding: calc(var(--s) * 6px) calc(var(--s) * 9px); background: var(--ochre); border: 2px solid var(--ink); box-shadow: calc(var(--s) * 3px) calc(var(--s) * 3px) 0 var(--ink); transform: rotate(-7deg) scale(1.4) translateY(calc(var(--s) * 6px)); transform-origin: center; opacity: 0; transition: transform 0.6s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.25s ease; white-space: nowrap; }
+  .tc-card.is-shouting .tc-word { transform: rotate(-7deg) scale(1) translateY(0); opacity: 1; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 8px 0 40px; }
+  .fact { background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 18px 18px 16px; }
+  .fact-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .fact .num { font-family: 'Syne', 'Arial Black', Arial, sans-serif; font-weight: 800; font-size: 40px; line-height: 0.9; letter-spacing: -0.04em; }
+  .fact p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .foot { border-top: 2px solid var(--ink); padding: 18px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .foot a.mono:hover { color: var(--accent); }
+  .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .top { height: 56px; padding: 0 16px; }
+    .top .mono { font-size: 9px; }
+    .landing { padding: 0 16px 24px; }
+    .hero { justify-items: stretch; text-align: left; padding: 32px 0 30px; }
+    .poster { width: 100%; max-width: none; margin: 0 0 28px; }
+    .hero-title { font-size: clamp(52px, 15.5vw, 96px); margin: 0 0 16px -2px; }
+    .copy { max-width: none; }
+    .tagline { font-size: 22px; margin: 0 0 14px; max-width: 14em; }
+    .lede { margin: 0; max-width: 34em; }
+    .facts { grid-template-columns: 1fr; gap: 12px; padding-bottom: 28px; }
+    .fact { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 14px; padding: 14px 16px; }
+    .fact-head { margin: 0; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .fact .num { font-size: 34px; }
+    .foot { padding-top: 16px; }
+  }
+
+  /* Redirect view (?u=host:port) */
+  #redirect { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .ticket { width: 100%; max-width: 400px; padding: 22px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); text-align: center; }
+  .brand { font-family: 'Syne', 'Arial Black', Arial, sans-serif; font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 16px; }
+  .rlabel { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .rmsg { font-size: 18px; font-weight: 700; line-height: 1.35; margin: 0 0 16px; }
+  .button { display: inline-block; padding: 14px 16px; background: var(--accent); color: var(--bone); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 13px; }
+  .button:active { transform: translate(3px, 3px); box-shadow: none; }
+  .rhint { font-size: 12px; color: var(--muted); line-height: 1.4; margin: 14px 0 0; }
+</style>
+</head>
+<body>
+
+<main id="landing">
+  <div class="top-wrap">
+    <header class="top">
+      <span class="mono">Same room · Local play</span>
+    </header>
+  </div>
+
+  <div class="landing">
+    <section class="hero">
+      <h1 class="hero-title">PIUMA</h1>
+      <div class="poster">
+        <div class="theme-carousel" id="themeCarousel" aria-label="Piuma theme carousel">
+          <div class="tc-card" id="tcCard">
+            <div class="tc-clip">
+              <span class="tc-tag">Theme</span>
+              <div class="tc-title" id="tcTitle">Things at the beach</div>
+              <div class="tc-mascot" aria-hidden="true">
+                <img class="tc-body" src="/mascot-body.png" alt="">
+                <img class="tc-face tc-neutral" src="/mascot-face-neutral.png" alt="">
+                <img class="tc-face tc-shout" src="/mascot-face-shout.png" alt="">
+                <div class="tc-lines"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <span class="tc-word" id="tcWord">Umbrella</span>
+          </div>
+        </div>
+        <noscript><style>.tc-word { opacity: 1 !important; transform: rotate(-7deg) !important; }</style></noscript>
+      </div>
+      <div class="copy">
+        <p class="tagline">Words out loud, <em>in the same room.</em></p>
+        <p class="lede">Piuma is a party word game for 2–8 players. Each round has a theme and you hold five letters: tap one, say a word that starts with it, out loud. Three accepted words and the theme changes. Leftover letters add weight: the lightest hand wins.</p>
+        <a class="cta" href="/download-ios">Download on the App Store <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="About Piuma">
+      <article class="fact">
+        <div class="fact-head"><span class="num">2–8</span><span class="micro">Players</span></div>
+        <p>One phone each. iPhone and iPad players join from the nearby list, even when connected to different Wi‑Fi networks; browser guests need the same Wi‑Fi or one phone’s hotspot.</p>
+      </article>
+      <article class="fact">
+        <div class="fact-head"><span class="num">193</span><span class="micro">Themes</span></div>
+        <p>Play in English, Italian, Spanish, French, Portuguese or German.</p>
+      </article>
+      <article class="fact">
+        <div class="fact-head"><span class="num">0</span><span class="micro">Accounts</span></div>
+        <p>No sign-up, no ads, no tracking. Optional sync to your private iCloud; friends can also join from a browser on the same Wi‑Fi or hotspot.</p>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span class="foot-links">
+        <a class="mono" href="/privacy/">Privacy</a>
+        <a class="mono" href="/support/">Support</a>
+        <a class="mono" href="https://michelevettone.com">michelevettone.com</a>
+      </span>
+    </footer>
+  </div>
+</main>
+
+<main id="redirect" hidden>
+  <div class="ticket">
+    <div class="brand">Piuma</div>
+    <div id="label" class="rlabel">Opening the room…</div>
+    <p id="message" class="rmsg">One moment, taking you to the room.</p>
+    <a id="open" class="button" hidden>Open the room</a>
+    <p id="hint" class="rhint" hidden>Open this link in a browser on the same Wi‑Fi as the host, or on one phone’s hotspot.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var carousel = document.getElementById('themeCarousel');
+  if (!carousel) return;
+  var params = new URLSearchParams(location.search);
+  if (params.has('u')) return;
+
+  var themes = [
+    { theme: 'Things at the beach', word: 'Umbrella' },
+    { theme: 'Animals', word: 'Elephant' },
+    { theme: 'Things in a kitchen', word: 'Fork' },
+    { theme: 'Things in a garden', word: 'Flower' },
+    { theme: 'Things in a backpack', word: 'Notebook' },
+    { theme: 'Things in the sky', word: 'Cloud' },
+    { theme: 'Things in a museum', word: 'Painting' },
+    { theme: 'Breakfast foods', word: 'Cookie' }
+  ];
+  var card = document.getElementById('tcCard');
+  var title = document.getElementById('tcTitle');
+  var word = document.getElementById('tcWord');
+  var index = 0;
+  var runId = 0;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false, addEventListener: null };
+
+  function setScale() {
+    var w = card.getBoundingClientRect().width || 300;
+    var s = Math.max(0.62, Math.min(1.0, w / 400));
+    carousel.style.setProperty('--s', s.toFixed(3));
+  }
+  setScale();
+  function onResize() { setScale(); fitTitle(); }
+  if (window.ResizeObserver) new ResizeObserver(onResize).observe(carousel);
+  else window.addEventListener('resize', onResize);
+
+  function fitTitle() {
+    title.style.fontSize = '';
+    title.style.webkitLineClamp = 'unset';
+    title.style.display = 'block';
+    title.style.overflow = 'visible';
+    var base = parseFloat(window.getComputedStyle(title).fontSize) || 20;
+    var size = base;
+    var maxH = base * 1.02 * 2.15;
+    while (title.scrollHeight > maxH && size > base * 0.5) {
+      size -= 0.5;
+      title.style.fontSize = size + 'px';
+    }
+    title.style.webkitLineClamp = '2';
+    title.style.display = '-webkit-box';
+    title.style.overflow = 'hidden';
+  }
+
+  function applyTheme(i) {
+    title.textContent = themes[i].theme;
+    word.textContent = themes[i].word;
+    fitTitle();
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  async function run() {
+    var id = ++runId;
+    function alive() { return id === runId; }
+    card.classList.remove('is-shouting', 'slide-out', 'slide-in');
+    if (reduce.matches) {
+      card.classList.add('is-shouting');
+      return;
+    }
+    while (alive()) {
+      await wait(1700);
+      if (!alive()) return;
+      card.classList.add('is-shouting');
+      await wait(2300);
+      if (!alive()) return;
+      card.classList.remove('is-shouting');
+      await wait(350);
+      if (!alive()) return;
+      card.classList.add('slide-out');
+      await wait(380);
+      if (!alive()) return;
+      index = (index + 1) % themes.length;
+      applyTheme(index);
+      card.classList.remove('slide-out');
+      card.classList.add('slide-in');
+      void card.offsetWidth;
+      card.classList.remove('slide-in');
+      await wait(750);
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      runId++;
+      card.classList.remove('slide-out', 'slide-in');
+    } else {
+      run();
+    }
+  });
+  if (reduce.addEventListener) reduce.addEventListener('change', run);
+  fitTitle();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { setScale(); fitTitle(); });
+  }
+  window.addEventListener('load', function () { setScale(); fitTitle(); });
+  run();
+})();
+</script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (!params.has('u')) return;
+
+  document.getElementById('landing').hidden = true;
+  var redirect = document.getElementById('redirect');
+  redirect.hidden = false;
+
+  var raw = params.get('u') || '';
+  var target = null;
+  if (raw) {
+    if (!/^https?:\/\//i.test(raw)) raw = 'http://' + raw;
+    try {
+      var url = new URL(raw);
+      var okHost = /^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|169\.254\.\d{1,3}\.\d{1,3})$/;
+      if ((url.protocol === 'http:' || url.protocol === 'https:') && okHost.test(url.hostname)) {
+        target = url.href;
+      }
+    } catch (e) {}
+  }
+
+  var label = document.getElementById('label');
+  var message = document.getElementById('message');
+  var open = document.getElementById('open');
+  var hint = document.getElementById('hint');
+
+  if (target) {
+    open.href = target;
+    open.hidden = false;
+    // Give the analytics beacon a brief head start without blocking on load events.
+    setTimeout(function () { location.replace(target); }, 250);
+  } else {
+    label.textContent = 'Invalid link';
+    message.textContent = 'This link does not contain a valid room address.';
+    hint.hidden = false;
+  }
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5adba7934c7e4601b03d5f27a4471a8a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

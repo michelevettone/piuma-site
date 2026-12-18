@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<rect width="1024" height="1024" fill="#FEF9EF"/>
+<g transform="translate(486.258064516129 812) rotate(-7.5) scale(2.8) translate(-518 -505)">
+
+<!-- Ochre Drop Shadow (furthest offset) -->
+  <g transform="translate(28, 16)">
+    <path d="M512 186 C565 215, 622 275, 625 385 L625 545 L560 605 L625 572 L625 605 C625 675, 575 715, 528 725 L528 825 L510 825 L510 725 C455 715, 412 665, 412 585 L412 518 L480 572 L412 475 L412 385 C412 315, 428 272, 448 245 L488 295 L462 232 C478 212, 496 196, 512 186 Z" fill="#E9C46A"></path>
+  </g>
+
+  <!-- Ink Black Drop Shadow (middle offset) -->
+  <g transform="translate(16, 8)">
+    <path d="M512 186 C565 215, 622 275, 625 385 L625 545 L560 605 L625 572 L625 605 C625 675, 575 715, 528 725 L528 825 L510 825 L510 725 C455 715, 412 665, 412 585 L412 518 L480 572 L412 475 L412 385 C412 315, 428 272, 448 245 L488 295 L462 232 C478 212, 496 196, 512 186 Z" fill="#141413"></path>
+  </g>
+
+  <!-- Main Vermilion Red Feather -->
+  <path d="M512 186 C565 215, 622 275, 625 385 L625 545 L560 605 L625 572 L625 605 C625 675, 575 715, 528 725 L528 825 L510 825 L510 725 C455 715, 412 665, 412 585 L412 518 L480 572 L412 475 L412 385 C412 315, 428 272, 448 245 L488 295 L462 232 C478 212, 496 196, 512 186 Z" fill="#E63946"></path>
+
+  <!-- Central Quill Line (tapered to a point at the top) -->
+  <path d="M513 475 L514 825 L506 825 Z" fill="#FEF9EF"></path>
+
+  <!-- Eyes -->
+  <circle cx="472" cy="342" r="16" fill="#141413"></circle>
+  <circle cx="554" cy="342" r="16" fill="#141413"></circle>
+
+  <!-- Shouting Mouth -->
+  <ellipse cx="513" cy="408" rx="40" ry="44" fill="#141413"></ellipse>
+  <!-- Upper Teeth / Highlight -->
+  <path d="M487 386 C495 375, 531 375, 539 386 C539 390, 487 390, 487 386 Z" fill="#FEF9EF"></path>
+  <!-- Tongue -->
+  <path d="M488 430 C495 416, 531 416, 538 430 C526 444, 500 444, 488 430 Z" fill="#E63946"></path>
+      
+</g>
+</svg>
