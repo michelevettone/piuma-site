@@ -185,14 +185,20 @@
     title.style.webkitLineClamp = 'unset';
     title.style.display = 'block';
     title.style.overflow = 'visible';
+    var clip = title.parentElement;
+    var clipStyle = window.getComputedStyle(clip);
+    var tag = clip.querySelector('.tc-tag');
+    var gap = parseFloat(clipStyle.rowGap) || parseFloat(clipStyle.gap) || 0;
+    var available = clip.clientHeight
+      - parseFloat(clipStyle.paddingTop) - parseFloat(clipStyle.paddingBottom)
+      - (tag ? tag.offsetHeight : 0) - gap;
     var base = parseFloat(window.getComputedStyle(title).fontSize) || 20;
     var size = base;
-    var maxH = base * 1.02 * 2.15;
-    while (title.scrollHeight > maxH && size > base * 0.5) {
+    while (title.scrollHeight > available && size > base * 0.5) {
       size -= 0.5;
       title.style.fontSize = size + 'px';
     }
-    title.style.webkitLineClamp = '2';
+    title.style.webkitLineClamp = '3';
     title.style.display = '-webkit-box';
     title.style.overflow = 'hidden';
   }

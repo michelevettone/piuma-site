@@ -120,7 +120,6 @@ def landing_html(code, prefix, c):
         <span class="float-tile ft1" aria-hidden="true">P</span>
         <span class="float-tile ft2" aria-hidden="true">A</span>
         <span class="float-tile ft3" aria-hidden="true">U</span>
-        <span class="float-tile ft4" aria-hidden="true">M</span>
         <div class="poster">
           <div class="theme-carousel" id="themeCarousel" aria-label="Piuma">
             <div class="tc-card" id="tcCard">
