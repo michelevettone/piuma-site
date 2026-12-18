@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /download-ios
+Disallow: /*/download-ios
+Sitemap: https://piuma.michelevettone.com/sitemap.xml

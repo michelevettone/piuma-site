@@ -6,6 +6,22 @@ from content import LANGS, CONTENT
 
 ROOT = pathlib.Path(__file__).resolve().parent
 THEME_TAG = {"en": "Theme", "it": "Tema", "es": "Tema", "fr": "Thème", "pt-BR": "Tema", "pt-PT": "Tema", "de": "Thema"}
+SITE = "https://piuma.michelevettone.com/"
+OG_LOCALE = {"en": "en_US", "it": "it_IT", "es": "es_ES", "fr": "fr_FR", "pt-BR": "pt_BR", "pt-PT": "pt_PT", "de": "de_DE"}
+
+
+def seo_links(code, path_fn):
+    canonical = SITE + path_fn("")
+    lines = [
+        f'<link rel="canonical" href="{canonical}">',
+        '<meta name="robots" content="index,follow">',
+    ]
+    for lc, prefix, _ in LANGS:
+        lines.append(f'<link rel="alternate" hreflang="{lc}" href="{SITE}{path_fn(prefix)}">')
+    lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{path_fn("")}">')
+    lines.append(f'<meta property="og:url" content="{canonical}">')
+    lines.append(f'<meta property="og:locale" content="{OG_LOCALE[code]}">')
+    return "\n".join(lines)
 
 
 def lang_options(current, path_fn):
@@ -13,14 +29,14 @@ def lang_options(current, path_fn):
     for code, prefix, name in LANGS:
         href = path_fn(prefix)
         selected = " selected" if code == current else ""
-        rows.append(f'<option value="{href}"{selected}>{name}</option>')
+        rows.append(f'<option value="{href}" data-code="{code}"{selected}>{name}</option>')
     return "\n".join(rows)
 
 
 def switch(current, c, path_fn):
     return (
         f'<label class="lang-switch"><span class="sr-only">{c["lang_label"]}</span>'
-        f'<select aria-label="{c["lang_label"]}" onchange="if(this.value) location.href=this.value">'
+        f'<select class="lang-select" aria-label="{c["lang_label"]}">'
         f'{lang_options(current, path_fn)}</select></label>'
     )
 
@@ -37,6 +53,18 @@ def landing_html(code, prefix, c):
         ticker_items.append(f'<span>{t["theme"]} · {t["word"]}</span><i>✦</i>')
     ticker = "\n        ".join(ticker_items + ticker_items)
     tags = "".join(f"<li>{t}</li>" for t in c["tags"])
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Piuma",
+        "description": c["meta_desc"],
+        "operatingSystem": "iOS 18+",
+        "applicationCategory": "GameApplication",
+        "url": SITE + prefix,
+        "downloadUrl": "https://apps.apple.com/app/id6845551393",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "inLanguage": [lc for lc, _, _ in LANGS],
+    }, ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="{code}">
 <head>
@@ -47,6 +75,9 @@ def landing_html(code, prefix, c):
 <meta property="og:title" content="{c["meta_title"]}">
 <meta property="og:description" content="{c["og_desc"]}">
 <meta property="og:type" content="website">
+{seo_links(code, lambda p: p)}
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{jsonld}</script>
 <meta name="theme-color" content="#FEF9EF">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -298,13 +329,14 @@ def landing_html(code, prefix, c):
 
 <script id="themeData" type="application/json">{themes_json}</script>
 <script src="/landing.js"></script>
+<script src="/lang.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5adba7934c7e4601b03d5f27a4471a8a"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 '''
 
 
-def legal_head(code, title, description, css="/style.css"):
+def legal_head(code, title, description, path_fn, css="/style.css"):
     return f'''<!doctype html>
 <html lang="{code}">
 <head>
@@ -313,6 +345,7 @@ def legal_head(code, title, description, css="/style.css"):
 <meta name="color-scheme" content="light">
 <title>{title}: Piuma</title>
 <meta name="description" content="{description}">
+{seo_links(code, path_fn)}
 <meta name="theme-color" content="#FEF9EF">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -341,7 +374,7 @@ def privacy_html(code, prefix, c):
         paragraphs = "\n  ".join(f"<p>{p}</p>" for p in sec["p"])
         sections.append(f'  <h2>{sec["h"]}</h2>\n  {paragraphs}')
     body = "\n\n".join(sections)
-    return f'''{legal_head(code, c["privacy_title"], c["privacy_lede"])}
+    return f'''{legal_head(code, c["privacy_title"], c["privacy_lede"], path_fn)}
 {legal_header(code, c, home, c["privacy_title"], path_fn)}
 <main>
   <h1 class="title">{c["privacy_title"]}</h1>
@@ -353,6 +386,7 @@ def privacy_html(code, prefix, c):
 <footer>
   <span>{c["footer_legal"]}</span>
 </footer>
+<script src="/lang.js"></script>
 </body>
 </html>
 '''
@@ -364,7 +398,7 @@ def support_html(code, prefix, c):
     req = "\n    ".join(f"<li>{x}</li>" for x in c["support_req"])
     how = "\n    ".join(f"<li>{x}</li>" for x in c["support_how"])
     faqs = "\n  ".join(f'<h3>{f["q"]}</h3>\n  <p>{f["a"]}</p>' for f in c["support_faq"])
-    return f'''{legal_head(code, c["support_title"], c["support_title"] + " for Piuma")}
+    return f'''{legal_head(code, c["support_title"], c["support_title"] + " for Piuma", path_fn)}
 {legal_header(code, c, home, c["support_title"], path_fn)}
 <main>
   <h1 class="title">{c["support_title"]}</h1>
@@ -391,6 +425,7 @@ def support_html(code, prefix, c):
 <footer>
   <span>{c["footer_legal"]}</span>
 </footer>
+<script src="/lang.js"></script>
 </body>
 </html>
 '''
@@ -443,6 +478,7 @@ def download_html(code, prefix, c):
 <meta http-equiv="refresh" content="1; url=https://apps.apple.com/app/id6845551393">
 <title>{c["meta_title"]}</title>
 <meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE}{prefix}download-ios">
 <meta name="theme-color" content="#FEF9EF">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -469,6 +505,7 @@ def download_html(code, prefix, c):
     <p class="hint">{c["dl_hint"]}</p>
   </section>
 </main>
+<script src="/lang.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5adba7934c7e4601b03d5f27a4471a8a"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -487,5 +524,53 @@ for code, prefix, _ in LANGS:
     write(base / "privacy" / "index.html", privacy_html(code, prefix, c))
     write(base / "support" / "index.html", support_html(code, prefix, c))
     write(base / "download-ios.html", download_html(code, prefix, c))
+
+# robots.txt, sitemap.xml, 404
+write(ROOT / "robots.txt", """User-agent: *
+Allow: /
+Disallow: /download-ios
+Disallow: /*/download-ios
+Sitemap: https://piuma.michelevettone.com/sitemap.xml
+""")
+
+urls = []
+for code, prefix, _ in LANGS:
+    for suffix in ["", "privacy/", "support/"]:
+        loc = SITE + prefix + suffix
+        alternates = "".join(
+            f'    <xhtml:link rel="alternate" hreflang="{lc}" href="{SITE}{p}{suffix}"/>\n'
+            for lc, p, _ in LANGS
+        )
+        alternates += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{suffix}"/>\n'
+        priority = "1.0" if suffix == "" else "0.5"
+        urls.append(
+            f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>2026-12-18</lastmod>\n'
+            f'    <changefreq>monthly</changefreq>\n    <priority>{priority}</priority>\n'
+            f'{alternates}  </url>'
+        )
+write(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+      'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+      + "\n".join(urls) + "\n</urlset>\n")
+
+write(ROOT / "404.html", """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found: Piuma</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="top-wrap"><header class="top"><a class="mono" href="/">← Piuma</a><div class="head-right"><span class="micro">404</span></div></header></div>
+<main>
+  <h1 class="title">404</h1>
+  <p class="lede">Page not found.</p>
+  <p><a href="/">Back to Piuma</a></p>
+</main>
+</body>
+</html>
+""")
 
 print("site generated:", ", ".join(code for code, _, _ in LANGS))
