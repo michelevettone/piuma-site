@@ -20,11 +20,18 @@
 <main id="landing">
   <header class="site-head" id="siteHeader">
     <div class="head-inner">
-      <a class="brand-link" href="/" aria-label="Piuma home">PIUMA</a>
-      <nav class="nav" aria-label="Sections">
+      <a class="brand-link" href="/" aria-label="Piuma">PIUMA</a>
+      <nav class="nav" aria-label="Ways to play">
         <a href="#how">How it works</a>
         <a href="#modes">Ways to play</a>
         <a href="#details">Details</a>
+        <label class="lang-switch"><span class="sr-only">Language</span><select aria-label="Language" onchange="if(this.value) location.href=this.value"><option value="/" selected>English</option>
+<option value="/it/">Italiano</option>
+<option value="/es/">Español</option>
+<option value="/fr/">Français</option>
+<option value="/pt-BR/">Português (BR)</option>
+<option value="/pt-PT/">Português (PT)</option>
+<option value="/de/">Deutsch</option></select></label>
         <a class="nav-cta" href="/download-ios">Download</a>
       </nav>
     </div>
@@ -34,7 +41,7 @@
   <div id="landing-main" class="landing" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy" data-reveal>
-        <p class="eyebrow">Party word game · iPhone &amp; iPad</p>
+        <p class="eyebrow">Party word game · iPhone & iPad</p>
         <h1 class="hero-title" id="hero-title">PIUMA</h1>
         <p class="tagline">Words out loud, <em>in the same room.</em></p>
         <p class="lede">Piuma is a party word game for 2–8 players. Each round has a theme and you hold five letters: tap one, say a word that starts with it, out loud. Three accepted words and the theme changes. Leftover letters add weight: the lightest hand wins.</p>
@@ -42,11 +49,7 @@
           <a class="cta" href="/download-ios">Download on the App Store <span aria-hidden="true">→</span></a>
           <a class="text-link" href="#how">See how it works <span aria-hidden="true">↓</span></a>
         </div>
-        <ul class="hero-tags" aria-label="At a glance">
-          <li>2–8 players</li>
-          <li>193 themes</li>
-          <li>No accounts</li>
-        </ul>
+        <ul class="hero-tags" aria-label="Details"><li>2–8 players</li><li>193 themes</li><li>No accounts</li></ul>
       </div>
 
       <div class="hero-art" data-reveal style="--d:.12s">
@@ -55,7 +58,7 @@
         <span class="float-tile ft3" aria-hidden="true">U</span>
         <span class="float-tile ft4" aria-hidden="true">M</span>
         <div class="poster">
-          <div class="theme-carousel" id="themeCarousel" aria-label="Piuma theme carousel">
+          <div class="theme-carousel" id="themeCarousel" aria-label="Piuma">
             <div class="tc-card" id="tcCard">
               <div class="tc-clip">
                 <span class="tc-tag">Theme</span>
@@ -81,18 +84,16 @@
         <span>Animals · Elephant</span><i>✦</i>
         <span>Things in a kitchen · Fork</span><i>✦</i>
         <span>Things in a garden · Flower</span><i>✦</i>
+        <span>Things in a museum · Painting</span><i>✦</i>
         <span>Things in the sky · Cloud</span><i>✦</i>
         <span>Breakfast foods · Cookie</span><i>✦</i>
-        <span>Things in a museum · Painting</span><i>✦</i>
-        <span>Things in a backpack · Notebook</span><i>✦</i>
         <span>Things at the beach · Umbrella</span><i>✦</i>
         <span>Animals · Elephant</span><i>✦</i>
         <span>Things in a kitchen · Fork</span><i>✦</i>
         <span>Things in a garden · Flower</span><i>✦</i>
+        <span>Things in a museum · Painting</span><i>✦</i>
         <span>Things in the sky · Cloud</span><i>✦</i>
         <span>Breakfast foods · Cookie</span><i>✦</i>
-        <span>Things in a museum · Painting</span><i>✦</i>
-        <span>Things in a backpack · Notebook</span><i>✦</i>
       </div>
     </div>
 
@@ -152,9 +153,7 @@
           <h3>Party</h3>
           <p>Everyone on their own phone in the same room. Nearby iPhones and iPads join even when connected to different Wi‑Fi networks; browser guests join from the same Wi‑Fi or one phone's hotspot.</p>
           <div class="mode-art party-art" aria-hidden="true">
-            <span class="p-chip c1">LUCA</span>
-            <span class="p-chip c2">SARA</span>
-            <span class="p-chip c3">MIA</span>
+            <span class="p-chip c1">LUCA</span><span class="p-chip c2">SARA</span><span class="p-chip c3">MIA</span>
           </div>
         </article>
 
@@ -173,8 +172,7 @@
           <h3>Write instead of say</h3>
           <p>The host can switch the table to written words. Tap a letter, type the word while the others wait, then let the table accept or reject it.</p>
           <div class="mode-art write-art" aria-hidden="true">
-            <span class="write-letter">B</span>
-            <span class="write-word">Bucket</span>
+            <span class="write-letter">B</span><span class="write-word">Bucket</span>
           </div>
         </article>
 
@@ -195,7 +193,7 @@
         <h2 id="details-title">Light to carry,<br><em>easy to trust.</em></h2>
       </div>
 
-      <div class="stats" aria-label="Piuma in numbers">
+      <div class="stats" aria-label="Details">
         <article class="stat-card" data-reveal>
           <span class="stat-num">2–8</span>
           <span class="micro">Players</span>
@@ -207,9 +205,9 @@
           <p>Original prompts for every table.</p>
         </article>
         <article class="stat-card" data-reveal style="--d:.12s">
-          <span class="stat-num" data-count="6">6</span>
+          <span class="stat-num" data-count="7">7</span>
           <span class="micro">Languages</span>
-          <p>English, Italian, Spanish, French, Portuguese, German.</p>
+          <p>English, Italian, Spanish, French, Portuguese (Brazil), Portuguese (Portugal), German.</p>
         </article>
         <article class="stat-card" data-reveal style="--d:.18s">
           <span class="stat-num" data-count="0">0</span>
@@ -278,6 +276,7 @@
   </div>
 </main>
 
+<script id="themeData" type="application/json">[{"theme": "Things at the beach", "word": "Umbrella"}, {"theme": "Animals", "word": "Elephant"}, {"theme": "Things in a kitchen", "word": "Fork"}, {"theme": "Things in a garden", "word": "Flower"}, {"theme": "Things in a museum", "word": "Painting"}, {"theme": "Things in the sky", "word": "Cloud"}, {"theme": "Breakfast foods", "word": "Cookie"}]</script>
 <script src="/landing.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5adba7934c7e4601b03d5f27a4471a8a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

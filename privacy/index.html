@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Privacy: Piuma</title>
-<meta name="description" content="Piuma does not collect data. No accounts, no analytics, no advertising, no tracking, no developer servers; optional private iCloud sync belongs to your Apple ID.">
+<meta name="description" content="Piuma does not collect data.">
 <meta name="theme-color" content="#FEF9EF">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -15,7 +15,16 @@
 <div class="top-wrap">
   <header class="top">
     <a class="mono" href="/">← Piuma</a>
-    <span class="micro">Privacy</span>
+    <div class="head-right">
+      <span class="micro">Privacy</span>
+      <label class="lang-switch"><span class="sr-only">Language</span><select aria-label="Language" onchange="if(this.value) location.href=this.value"><option value="/privacy/" selected>English</option>
+<option value="/it/privacy/">Italiano</option>
+<option value="/es/privacy/">Español</option>
+<option value="/fr/privacy/">Français</option>
+<option value="/pt-BR/privacy/">Português (BR)</option>
+<option value="/pt-PT/privacy/">Português (PT)</option>
+<option value="/de/privacy/">Deutsch</option></select></label>
+    </div>
   </header>
 </div>
 <main>
@@ -47,9 +56,7 @@
   <p>Piuma does not collect personal data from anyone, including children.</p>
 
   <h2>Contact</h2>
-  <!--email_off-->
   <p>For privacy questions or feedback, <a href="mailto:dev@michelevettone.com?subject=Piuma%20feedback">Send feedback</a> to dev@michelevettone.com, or visit <a href="https://github.com/michelevettone">github.com/michelevettone</a>.</p>
-  <!--/email_off-->
 </main>
 <footer>
   <span>No cookies, no analytics.</span>

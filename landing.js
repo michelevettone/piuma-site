@@ -1,4 +1,23 @@
 (function () {
+  var REDIRECT_COPY = {
+    en: { label: 'Opening the room…', message: 'One moment, taking you to the room.', open: 'Open the room', hint: 'Open this link in a browser on the same Wi‑Fi as the host, or on one phone’s hotspot.', invalidLabel: 'Invalid link', invalidMessage: 'This link does not contain a valid room address.' },
+    it: { label: 'Apro la stanza…', message: 'Un momento, ti porto nella stanza.', open: 'Apri la stanza', hint: 'Apri questo link in un browser sulla stessa Wi‑Fi dell’host o sull’hotspot di un telefono.', invalidLabel: 'Link non valido', invalidMessage: 'Questo link non contiene un indirizzo di stanza valido.' },
+    es: { label: 'Abriendo la sala…', message: 'Un momento, te llevamos a la sala.', open: 'Abrir la sala', hint: 'Abre este enlace en un navegador en el mismo Wi‑Fi que el anfitrión o en el hotspot de un teléfono.', invalidLabel: 'Enlace no válido', invalidMessage: 'Este enlace no contiene una dirección de sala válida.' },
+    fr: { label: 'Ouverture de la salle…', message: 'Un instant, direction la salle.', open: 'Ouvrir la salle', hint: 'Ouvre ce lien dans un navigateur sur le même Wi‑Fi que l’hôte ou sur le partage de connexion d’un téléphone.', invalidLabel: 'Lien invalide', invalidMessage: 'Ce lien ne contient pas d’adresse de salle valide.' },
+    'pt-BR': { label: 'Abrindo a sala…', message: 'Um instante, levando você à sala.', open: 'Abrir a sala', hint: 'Abra este link em um navegador no mesmo Wi‑Fi do anfitrião ou no hotspot de um celular.', invalidLabel: 'Link inválido', invalidMessage: 'Este link não contém um endereço de sala válido.' },
+    'pt-PT': { label: 'A abrir a sala…', message: 'Um momento, a levar-te à sala.', open: 'Abrir a sala', hint: 'Abre esta ligação num navegador no mesmo Wi‑Fi do anfitrião ou no hotspot de um telemóvel.', invalidLabel: 'Ligação inválida', invalidMessage: 'Esta ligação não contém um endereço de sala válido.' },
+    de: { label: 'Raum wird geöffnet…', message: 'Einen Moment, wir bringen dich zum Raum.', open: 'Raum öffnen', hint: 'Öffne diesen Link in einem Browser im selben WLAN wie der Host oder über den Hotspot eines Handys.', invalidLabel: 'Ungültiger Link', invalidMessage: 'Dieser Link enthält keine gültige Raumadresse.' }
+  };
+  function redirectLang() {
+    var l = String(navigator.language || 'en').toLowerCase();
+    if (l.indexOf('pt-br') === 0) return 'pt-BR';
+    if (l.indexOf('pt') === 0) return 'pt-PT';
+    if (l.indexOf('it') === 0) return 'it';
+    if (l.indexOf('es') === 0) return 'es';
+    if (l.indexOf('fr') === 0) return 'fr';
+    if (l.indexOf('de') === 0) return 'de';
+    return 'en';
+  }
   var params = new URLSearchParams(location.search);
   if (params.has('u')) {
     var landing = document.getElementById('landing');
@@ -19,18 +38,23 @@
       } catch (e) {}
     }
 
+    var rc = REDIRECT_COPY[redirectLang()] || REDIRECT_COPY.en;
     var label = document.getElementById('label');
     var message = document.getElementById('message');
     var open = document.getElementById('open');
     var hint = document.getElementById('hint');
+    label.textContent = rc.label;
+    message.textContent = rc.message;
+    open.textContent = rc.open;
+    hint.textContent = rc.hint;
 
     if (target) {
       open.href = target;
       open.hidden = false;
       setTimeout(function () { location.replace(target); }, 250);
     } else {
-      label.textContent = 'Invalid link';
-      message.textContent = 'This link does not contain a valid room address.';
+      label.textContent = rc.invalidLabel;
+      message.textContent = rc.invalidMessage;
       hint.hidden = false;
     }
     return;
@@ -129,11 +153,17 @@
     { theme: 'Animals', word: 'Elephant' },
     { theme: 'Things in a kitchen', word: 'Fork' },
     { theme: 'Things in a garden', word: 'Flower' },
-    { theme: 'Things in a backpack', word: 'Notebook' },
-    { theme: 'Things in the sky', word: 'Cloud' },
     { theme: 'Things in a museum', word: 'Painting' },
+    { theme: 'Things in the sky', word: 'Cloud' },
     { theme: 'Breakfast foods', word: 'Cookie' }
   ];
+  var themeDataEl = document.getElementById('themeData');
+  if (themeDataEl) {
+    try {
+      var parsedThemes = JSON.parse(themeDataEl.textContent || '[]');
+      if (Array.isArray(parsedThemes) && parsedThemes.length) themes = parsedThemes;
+    } catch (e) {}
+  }
   var card = document.getElementById('tcCard');
   var title = document.getElementById('tcTitle');
   var word = document.getElementById('tcWord');
