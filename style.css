@@ -173,8 +173,8 @@ footer {
 }
 .lang-switch summary::-webkit-details-marker { display: none; }
 .lang-switch summary:hover, .lang-switch[open] summary { color: var(--ink); }
-.lang-switch summary span { font-size: 9px; transition: transform .15s ease; }
-.lang-switch[open] summary span { transform: rotate(180deg); }
+.lang-caret { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; display: inline-block; transition: transform .15s ease; }
+.lang-switch[open] .lang-caret { transform: rotate(180deg); }
 .lang-menu {
   position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
   min-width: 168px; max-height: calc(100svh - 96px); overflow-y: auto; overscroll-behavior: contain;

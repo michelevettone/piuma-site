@@ -44,7 +44,7 @@ def lang_links(current, path_fn):
 def switch(current, c, path_fn):
     return (
         f'<details class="lang-switch">'
-        f'<summary aria-label="{c["lang_label"]}">{current}<span aria-hidden="true">▾</span></summary>'
+        f'<summary aria-label="{c["lang_label"]}">{current}<span class="lang-caret" aria-hidden="true"></span></summary>'
         f'<ul class="lang-menu">{lang_links(current, path_fn)}</ul></details>'
     )
 
@@ -464,8 +464,8 @@ DOWNLOAD_CSS = '''  @font-face { font-family: 'Syne'; src: url('/Syne-ExtraBold.
   .lang-switch summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 6px 0; line-height: 1; }
   .lang-switch summary::-webkit-details-marker { display: none; }
   .lang-switch summary:hover, .lang-switch[open] summary { color: var(--ink); }
-  .lang-switch summary span { font-size: 9px; transition: transform .15s ease; }
-  .lang-switch[open] summary span { transform: rotate(180deg); }
+  .lang-caret { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; display: inline-block; transition: transform .15s ease; }
+  .lang-switch[open] .lang-caret { transform: rotate(180deg); }
   .lang-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 168px; max-height: calc(100svh - 96px); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px 0; list-style: none; background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
   .lang-menu a { display: block; padding: 8px 14px; white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: var(--ink); text-decoration: none; }
   .lang-menu a:hover, .lang-menu a:focus-visible, .lang-menu a[aria-current='true'] { background: var(--ochre); color: var(--ink); }
